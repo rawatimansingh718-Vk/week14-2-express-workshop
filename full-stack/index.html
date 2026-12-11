@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>React Full-Stack Task Manager</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">W14</span>
+      <span>Web Programming<small>Week 14 · Part 2</small></span>
+    </a>
+
+    <nav>
+      <a href="../index.html">Overview</a>
+      <a href="../practice-exercises/index.html">← Previous</a>
+      <a class="active" href="index.html">Task 04</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <a class="crumb" href="../index.html">← All tasks</a>
+      <div class="eyebrow">TASK 04 · FULL-STACK CAPSTONE</div>
+      <h1>React + Express Task Manager</h1>
+      <p>
+        A full-stack application where a React frontend communicates
+        with an Express REST API to manage tasks.
+      </p>
+    </section>
+
+    <div class="content-card">
+      <h2>Project features</h2>
+      <ul>
+        <li>Three pages: Home, Dashboard/Tasks, and About.</li>
+        <li>Create, read, update, and delete tasks.</li>
+        <li>Express API routes with JSON request and response data.</li>
+        <li>React frontend deployed on Vercel and Express backend deployed on Render.</li>
+        <li>Responsive interface for desktop and mobile screens.</li>
+      </ul>
+    </div>
+
+    <div class="content-card">
+      <h2>How the application connects</h2>
+
+      <div class="code">React frontend (Vercel)
+       │ fetch() over HTTP
+       ▼
+Express REST API (Render)
+       │
+       ▼
+Task data → JSON response</div>
+
+      <p class="muted">
+        The current backend stores tasks in memory, so task data may
+        reset when the server restarts.
+      </p>
+    </div>
+
+    <div class="content-card">
+      <h2>Open the project</h2>
+      <p>Try the deployed website or inspect the source code.</p>
+
+      <p>
+        <a
+          class="btn primary"
+          href="https://week14-2-express-rest-api.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open live Task Manager ↗
+        </a>
+      </p>
+
+      <p>
+        <a
+          class="btn secondary"
+          style="color:#315ee8;border-color:#cbd5e1"
+          href="https://github.com/rawatimansingh718-Vk/week14-2-express-rest-api"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View GitHub repository ↗
+        </a>
+      </p>
+    </div>
+
+    <div class="content-card">
+      <a class="btn primary" href="../index.html">
+        Back to Week 14_2 overview →
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    Week 14_2 · Task 04
+    <span>React + Express</span>
+  </footer>
+</body>
+</html>
