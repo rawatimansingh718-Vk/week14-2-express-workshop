@@ -252,4 +252,89 @@ quizForm.addEventListener("submit", function(event) {
 </script>
 
 </body>
+  
+<section style="max-width:900px;margin:40px auto;padding:25px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;font-family:Arial,sans-serif;color:#172033">
+  <h2>Express.js REST API Practice</h2>
+  <p>Practice real GET, POST, PUT and DELETE requests using the Week 14_2 Express backend.</p>
+
+  <label for="taskTitle">Task title</label><br>
+  <input id="taskTitle" type="text" placeholder="Enter a task title"
+    style="width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:7px">
+
+  <label for="taskId">Task ID (for update and delete)</label><br>
+  <input id="taskId" type="number" value="1"
+    style="width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:7px">
+
+  <div style="margin:12px 0">
+    <button onclick="practiceGet()">GET All Tasks</button>
+    <button onclick="practicePost()">POST Create Task</button>
+    <button onclick="practicePut()">PUT Update Task</button>
+    <button onclick="practiceDelete()">DELETE Task</button>
+  </div>
+
+  <h3>API Response</h3>
+  <pre id="practiceResult" style="background:#101a31;color:#d8e4ff;padding:18px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere">Choose an API operation above.</pre>
+</section>
+
+<script>
+const practiceAPI = "https://week14-2-express-api.onrender.com";
+
+async function practiceRequest(path, method = "GET", body = null) {
+  const output = document.getElementById("practiceResult");
+  output.textContent = "Sending " + method + " request...";
+
+  try {
+    const options = { method, headers: { "Content-Type": "application/json" } };
+    if (body) options.body = JSON.stringify(body);
+
+    const response = await fetch(practiceAPI + path, options);
+    const data = await response.json();
+
+    output.textContent =
+      "HTTP Status: " + response.status +
+      "\n\n" + JSON.stringify(data, null, 2);
+  } catch (error) {
+    output.textContent = "Request failed: " + error.message;
+  }
+}
+
+function practiceGet() {
+  practiceRequest("/api/tasks");
+}
+
+function practicePost() {
+  const title = document.getElementById("taskTitle").value.trim();
+  if (!title) {
+    alert("Please enter a task title.");
+    return;
+  }
+  practiceRequest("/api/tasks", "POST", { title });
+}
+
+function practicePut() {
+  const id = document.getElementById("taskId").value;
+  const title = document.getElementById("taskTitle").value.trim();
+
+  if (!id || !title) {
+    alert("Enter a task ID and new title.");
+    return;
+  }
+
+  practiceRequest("/api/tasks/" + encodeURIComponent(id), "PUT", { title });
+}
+
+function practiceDelete() {
+  const id = document.getElementById("taskId").value;
+
+  if (!id) {
+    alert("Enter a task ID.");
+    return;
+  }
+
+  if (confirm("Delete task " + id + "?")) {
+    practiceRequest("/api/tasks/" + encodeURIComponent(id), "DELETE");
+  }
+}
+</script>
+
 </html>
