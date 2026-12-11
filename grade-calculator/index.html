@@ -1,7 +1,245 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Student Grade Calculator</title><link rel="stylesheet" href="../style.css"></head><body>
-<header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark">W14</span><span>Web Programming<small>Week 14 · Part 2</small></span></a><nav><a href="../index.html">Overview</a><a href="../node-server/index.html">← Previous</a><a class="active" href="index.html">Task 02</a><a href="../practice-exercises/index.html">Next →</a></nav></header>
-<main><section class="page-hero"><a class="crumb" href="../index.html">← All tasks</a><div class="eyebrow">TASK 02 · JAVASCRIPT PRACTICE</div><h1>Student Grade Calculator</h1><p>Enter three subject scores to calculate a student's average and grade.</p></section>
-<div class="content-card"><h2>Calculate a result</h2><p class="muted">Enter a student name and marks from 0 to 100.</p><div class="field"><label for="student">Student name</label><input id="student" placeholder="e.g. Alex"></div><div class="two-col"><div class="field"><label for="s1">Subject 1</label><input id="s1" type="number" min="0" max="100" placeholder="0–100"></div><div class="field"><label for="s2">Subject 2</label><input id="s2" type="number" min="0" max="100" placeholder="0–100"></div><div class="field"><label for="s3">Subject 3</label><input id="s3" type="number" min="0" max="100" placeholder="0–100"></div></div><button class="action" onclick="calculate()">Calculate grade</button><div class="result" id="result">Your result will appear here.</div></div>
-<div class="content-card"><h2>Grade scale</h2><div class="two-col"><p><b>A</b> — 90 to 100</p><p><b>B</b> — 80 to 89</p><p><b>C</b> — 70 to 79</p><p><b>D</b> — 60 to 69</p><p><b>F</b> — below 60</p></div><p class="muted">Average = (Subject 1 + Subject 2 + Subject 3) ÷ 3</p></div>
-<div class="content-card"><a class="btn primary" href="../practice-exercises/index.html">Next: Node.js Practice Exercises →</a></div></main><footer>Week 14_2 · Task 02 <span>Student Grade Calculator</span></footer>
-<script>function calculate(){const name=document.getElementById('student').value.trim()||'Student';const ids=['s1','s2','s3'];const vals=ids.map(id=>document.getElementById(id).value);const out=document.getElementById('result');if(vals.some(v=>v===''||Number(v)<0||Number(v)>100)){out.textContent='Please enter a valid mark from 0 to 100 for all three subjects.';return;}const avg=vals.reduce((a,v)=>a+Number(v),0)/3;const grade=avg>=90?'A':avg>=80?'B':avg>=70?'C':avg>=60?'D':'F';out.innerHTML='<b>'+name.replace(/[&<>"]/g,'')+'</b><br>Average: <b>'+avg.toFixed(2)+'</b> / 100<br>Grade: <b>'+grade+'</b>'+(grade==='F'?' — Keep practising!':' — Good work!');}</script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Grade Calculator | Week 14.2</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">W14</span>
+    <span>
+      <strong>WEB PROGRAMMING</strong>
+      <small>WEEK 14 · PART 2</small>
+    </span>
+  </a>
+  <nav class="main-nav">
+    <a href="../index.html">Overview</a>
+    <a href="../index.html#tasks">Tasks</a>
+  </nav>
+  <a class="header-link" href="https://github.com/rawatimansingh718-Vk/week14-2-express-workshop" target="_blank">GitHub ↗</a>
+</header>
+
+<main class="page-wrap">
+
+  <div class="breadcrumbs">
+    <a href="../index.html">Overview</a>
+    <span>/</span>
+    <span>Task 02</span>
+  </div>
+
+  <section class="page-hero">
+    <span class="page-label">TASK 02 · JAVASCRIPT PRACTICE</span>
+    <h1>Student Grade Calculator</h1>
+    <p>
+      Enter a student's name and three subject scores.
+      Calculate the average and automatically determine the final grade.
+    </p>
+  </section>
+
+  <div class="content-grid">
+
+    <div>
+      <section class="content-card">
+        <h2>01. Enter student information</h2>
+        <p>All scores must be between 0 and 100.</p>
+
+        <form id="gradeForm">
+          <div class="field">
+            <label for="studentName">Student name</label>
+            <input type="text" id="studentName" placeholder="Enter student name" required>
+          </div>
+
+          <div class="field">
+            <label for="score1">Subject 1 score</label>
+            <input type="number" id="score1" min="0" max="100" placeholder="Example: 85" required>
+          </div>
+
+          <div class="field">
+            <label for="score2">Subject 2 score</label>
+            <input type="number" id="score2" min="0" max="100" placeholder="Example: 90" required>
+          </div>
+
+          <div class="field">
+            <label for="score3">Subject 3 score</label>
+            <input type="number" id="score3" min="0" max="100" placeholder="Example: 78" required>
+          </div>
+
+          <button class="action-button" type="submit">
+            Calculate final grade →
+          </button>
+
+          <button class="action-button" type="reset" style="margin-left:8px;">
+            Clear
+          </button>
+        </form>
+
+        <div id="gradeResult" class="result-box" aria-live="polite">
+          Your result will appear here after calculation.
+        </div>
+      </section>
+
+      <section class="content-card">
+        <h2>02. How is the average calculated?</h2>
+        <p>The calculator adds all three scores and divides the total by three.</p>
+
+        <pre class="code-block">average = (score1 + score2 + score3) / 3;</pre>
+
+        <p>Example:</p>
+        <pre class="code-block">Scores: 85, 90, 78
+
+Average = (85 + 90 + 78) / 3
+Average = 84.33
+
+Final Grade = B</pre>
+      </section>
+    </div>
+
+    <aside>
+      <section class="content-card">
+        <h2>Grading scale</h2>
+        <p>Your grade is determined by the average score.</p>
+
+        <div class="exercise-item">
+          <h3>A — Excellent</h3>
+          <p>90–100 points</p>
+        </div>
+
+        <div class="exercise-item">
+          <h3>B — Very Good</h3>
+          <p>80–89 points</p>
+        </div>
+
+        <div class="exercise-item">
+          <h3>C — Good</h3>
+          <p>70–79 points</p>
+        </div>
+
+        <div class="exercise-item">
+          <h3>D — Pass</h3>
+          <p>60–69 points</p>
+        </div>
+
+        <div class="exercise-item">
+          <h3>F — Fail</h3>
+          <p>Below 60 points</p>
+        </div>
+      </section>
+
+      <section class="content-card">
+        <h2>What you practice</h2>
+        <ul class="check-list">
+          <li>HTML form inputs</li>
+          <li>JavaScript event handling</li>
+          <li>Reading input values</li>
+          <li>Number conversion</li>
+          <li>Conditional statements</li>
+          <li>Displaying results dynamically</li>
+        </ul>
+      </section>
+    </aside>
+
+  </div>
+
+  <section class="content-card">
+    <div class="task-card-bottom">
+      <a href="../node-server/index.html">← Previous: Node Server</a>
+      <a href="../practice-exercises/index.html">Next: Practice Exercises →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span>WEEK 14 · PART 2</span>
+  <span>Built by Iman Rawat · 2026</span>
+  <a href="../index.html">Workshop home ↑</a>
+</footer>
+
+<script>
+const form = document.getElementById("gradeForm");
+const result = document.getElementById("gradeResult");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("studentName").value.trim();
+
+  const score1 = Number(document.getElementById("score1").value);
+  const score2 = Number(document.getElementById("score2").value);
+  const score3 = Number(document.getElementById("score3").value);
+
+  if (!name) {
+    result.textContent = "Please enter the student's name.";
+    result.classList.add("error");
+    return;
+  }
+
+  const scores = [score1, score2, score3];
+
+  if (scores.some(score => !Number.isFinite(score) || score < 0 || score > 100)) {
+    result.textContent = "Please enter valid scores between 0 and 100.";
+    result.classList.add("error");
+    return;
+  }
+
+  const average = (score1 + score2 + score3) / 3;
+
+  let grade;
+  let description;
+
+  if (average >= 90) {
+    grade = "A";
+    description = "Excellent";
+  } else if (average >= 80) {
+    grade = "B";
+    description = "Very Good";
+  } else if (average >= 70) {
+    grade = "C";
+    description = "Good";
+  } else if (average >= 60) {
+    grade = "D";
+    description = "Pass";
+  } else {
+    grade = "F";
+    description = "Fail";
+  }
+
+  result.classList.remove("error");
+
+  result.innerHTML = `
+    <div class="grade-result">
+      <p>STUDENT RESULT</p>
+      <h3>${escapeHTML(name)}</h3>
+      <div class="grade-letter">${grade}</div>
+      <h3>${description}</h3>
+      <p>Average score: <strong>${average.toFixed(2)}%</strong></p>
+      <p>Subject scores: ${scores.join(" / ")}</p>
+    </div>
+  `;
+});
+
+form.addEventListener("reset", function() {
+  result.classList.remove("error");
+  result.textContent = "Your result will appear here after calculation.";
+});
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, function(character) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[character];
+  });
+}
+</script>
+
+</body>
+</html>
