@@ -3,101 +3,223 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>React Full-Stack Task Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full-Stack Task Manager | Week 14.2</title>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="../index.html">
-      <span class="brand-mark">W14</span>
-      <span>Web Programming<small>Week 14 · Part 2</small></span>
-    </a>
 
-    <nav>
-      <a href="../index.html">Overview</a>
-      <a href="../practice-exercises/index.html">← Previous</a>
-      <a class="active" href="index.html">Task 04</a>
-    </nav>
-  </header>
+<header class="site-header">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">W14</span>
+    <span>
+      <strong>WEB PROGRAMMING</strong>
+      <small>WEEK 14 · PART 2</small>
+    </span>
+  </a>
+  <nav class="main-nav">
+    <a href="../index.html">Overview</a>
+    <a href="../index.html#tasks">Tasks</a>
+  </nav>
+  <a class="header-link" href="https://github.com/rawatimansingh718-Vk/week14-2-express-workshop" target="_blank">GitHub ↗</a>
+</header>
 
-  <main>
-    <section class="page-hero">
-      <a class="crumb" href="../index.html">← All tasks</a>
-      <div class="eyebrow">TASK 04 · FULL-STACK CAPSTONE</div>
-      <h1>React + Express Task Manager</h1>
-      <p>
-        A full-stack application where a React frontend communicates
-        with an Express REST API to manage tasks.
-      </p>
-    </section>
+<main class="page-wrap">
 
-    <div class="content-card">
-      <h2>Project features</h2>
-      <ul>
-        <li>Three pages: Home, Dashboard/Tasks, and About.</li>
-        <li>Create, read, update, and delete tasks.</li>
-        <li>Express API routes with JSON request and response data.</li>
-        <li>React frontend deployed on Vercel and Express backend deployed on Render.</li>
-        <li>Responsive interface for desktop and mobile screens.</li>
-      </ul>
+  <div class="breadcrumbs">
+    <a href="../index.html">Overview</a>
+    <span>/</span>
+    <span>Task 04</span>
+  </div>
+
+  <section class="page-hero">
+    <span class="page-label">TASK 04 · FULL-STACK DEVELOPMENT</span>
+    <h1>React + Express Task Manager</h1>
+    <p>
+      Explore a full-stack web application that connects a React
+      frontend with an Express REST API backend.
+    </p>
+  </section>
+
+  <section class="content-card">
+    <h2>01. Project overview</h2>
+    <p>
+      The Task Manager is a web application for managing daily activities.
+      Users can view tasks, create new tasks, update task information,
+      and delete tasks.
+    </p>
+
+    <div class="flow-steps">
+      <div class="flow-step">
+        <b>01</b>
+        <strong>React</strong>
+        <span>User interface</span>
+      </div>
+      <div class="flow-step">
+        <b>02</b>
+        <strong>REST API</strong>
+        <span>HTTP requests</span>
+      </div>
+      <div class="flow-step">
+        <b>03</b>
+        <strong>Express</strong>
+        <span>Server logic</span>
+      </div>
+      <div class="flow-step">
+        <b>04</b>
+        <strong>Data</strong>
+        <span>Task records</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="content-grid">
+
+    <div>
+      <section class="content-card">
+        <h2>02. Main features</h2>
+
+        <div class="exercise-item">
+          <h3>View tasks</h3>
+          <p>Display the available tasks in a dashboard.</p>
+        </div>
+
+        <div class="exercise-item">
+          <h3>Create tasks</h3>
+          <p>Add a new task with its title and details.</p>
+        </div>
+
+        <div class="exercise-item">
+          <h3>Update tasks</h3>
+          <p>Edit task information and change its status.</p>
+        </div>
+
+        <div class="exercise-item">
+          <h3>Delete tasks</h3>
+          <p>Remove tasks that are no longer needed.</p>
+        </div>
+      </section>
+
+      <section class="content-card">
+        <h2>03. How the frontend and backend connect</h2>
+        <p>
+          React sends HTTP requests to the Express backend.
+          The backend processes the request and returns JSON data.
+          React then updates the interface using that response.
+        </p>
+
+        <pre class="code-block">// Example: Fetch tasks from the backend
+
+fetch("https://week14-2-express-rest-api.onrender.com/api/tasks")
+  .then(response => response.json())
+  .then(data => {
+    console.log(data);
+  })
+  .catch(error => {
+    console.error("Error:", error);
+  });</pre>
+      </section>
+
+      <section class="content-card">
+        <h2>04. Project structure</h2>
+        <pre class="code-block">week14-2-express-rest-api/
+│
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── App.jsx
+│   │
+│   └── package.json
+│
+├── server/
+│   ├── routes/
+│   ├── controllers/
+│   └── server.js
+│
+└── README.md</pre>
+        <p>
+          This is a conceptual overview of a typical React and Express
+          project structure. The actual files may be organized differently.
+        </p>
+      </section>
     </div>
 
-    <div class="content-card">
-      <h2>How the application connects</h2>
+    <aside>
+      <section class="content-card">
+        <h2>05. Live project links</h2>
+        <p>Open the deployed application and its source code.</p>
 
-      <div class="code">React frontend (Vercel)
-       │ fetch() over HTTP
-       ▼
-Express REST API (Render)
-       │
-       ▼
-Task data → JSON response</div>
+        <div class="project-link">
+          <span class="status-pill">FRONTEND</span>
+          <h3>Task Manager Website</h3>
+          <p>React application hosted on Vercel.</p>
+          <a href="https://week14-2-express-rest-api.vercel.app" target="_blank" rel="noopener">
+            Open frontend ↗
+          </a>
+        </div>
 
-      <p class="muted">
-        The current backend stores tasks in memory, so task data may
-        reset when the server restarts.
-      </p>
+        <div class="project-link">
+          <span class="status-pill">BACKEND</span>
+          <h3>Express API</h3>
+          <p>Check the backend server health endpoint.</p>
+          <a href="https://week14-2-express-rest-api.onrender.com/api/health" target="_blank" rel="noopener">
+            Check API health ↗
+          </a>
+        </div>
+
+        <div class="project-link">
+          <span class="status-pill">SOURCE CODE</span>
+          <h3>GitHub Repository</h3>
+          <p>Explore the project source code.</p>
+          <a href="https://github.com/rawatimansingh718-Vk/week14-2-express-rest-api" target="_blank" rel="noopener">
+            View repository ↗
+          </a>
+        </div>
+      </section>
+
+      <section class="content-card">
+        <h2>06. Technologies used</h2>
+        <ul class="check-list">
+          <li>React</li>
+          <li>JavaScript</li>
+          <li>Node.js</li>
+          <li>Express.js</li>
+          <li>REST API</li>
+          <li>HTTP and JSON</li>
+          <li>Vercel and Render</li>
+          <li>Git and GitHub</li>
+        </ul>
+      </section>
+    </aside>
+
+  </div>
+
+  <section class="content-card">
+    <h2>07. What I learned</h2>
+    <ul class="check-list">
+      <li>How a frontend communicates with a backend</li>
+      <li>How REST API endpoints work</li>
+      <li>How to send and receive JSON data</li>
+      <li>How CRUD operations manage application data</li>
+      <li>How frontend and backend applications are deployed</li>
+    </ul>
+  </section>
+
+  <section class="content-card">
+    <div class="task-card-bottom">
+      <a href="../practice-exercises/index.html">← Previous: Practice Exercises</a>
+      <a href="../index.html">Back to Workshop Home ↑</a>
     </div>
+  </section>
 
-    <div class="content-card">
-      <h2>Open the project</h2>
-      <p>Try the deployed website or inspect the source code.</p>
+</main>
 
-      <p>
-        <a
-          class="btn primary"
-          href="https://week14-2-express-rest-api.vercel.app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Open live Task Manager ↗
-        </a>
-      </p>
+<footer class="site-footer">
+  <span>WEEK 14 · PART 2</span>
+  <span>Built by Iman Rawat · 2026</span>
+  <a href="../index.html">Workshop home ↑</a>
+</footer>
 
-      <p>
-        <a
-          class="btn secondary"
-          style="color:#315ee8;border-color:#cbd5e1"
-          href="https://github.com/rawatimansingh718-Vk/week14-2-express-rest-api"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View GitHub repository ↗
-        </a>
-      </p>
-    </div>
-
-    <div class="content-card">
-      <a class="btn primary" href="../index.html">
-        Back to Week 14_2 overview →
-      </a>
-    </div>
-  </main>
-
-  <footer>
-    Week 14_2 · Task 04
-    <span>React + Express</span>
-  </footer>
 </body>
 </html>
