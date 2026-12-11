@@ -4,222 +4,196 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Full-Stack Task Manager | Week 14.2</title>
-  <link rel="stylesheet" href="../style.css">
+  <title>React + Express Task Manager</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 35px 16px;
+      background: #f3f6fc; color: #172033;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      max-width: 850px; margin: auto;
+    }
+    header {
+      background: #101a31; color: white;
+      padding: 28px; border-radius: 16px;
+      margin-bottom: 22px;
+    }
+    header p { color: #cbd5e1; }
+    .panel {
+      background: white; padding: 24px;
+      border-radius: 14px; margin-bottom: 20px;
+      border: 1px solid #e4e9f2;
+    }
+    input {
+      width: 100%; padding: 13px;
+      border: 1px solid #ccd3df; border-radius: 8px;
+      margin: 10px 0;
+    }
+    button {
+      padding: 10px 14px; border: 0;
+      border-radius: 7px; cursor: pointer;
+      margin: 5px; font-weight: bold;
+      background: #315ee8; color: white;
+    }
+    button.delete { background: #dc3545; }
+    button.secondary { background: #64748b; }
+    .task {
+      display: flex; justify-content: space-between;
+      align-items: center; gap: 12px;
+      border: 1px solid #e5e9f0;
+      padding: 13px; border-radius: 9px;
+      margin: 10px 0; flex-wrap: wrap;
+    }
+    .done { text-decoration: line-through; color: #8791a2; }
+    .status { color: #315ee8; font-weight: bold; }
+    #message { white-space: pre-wrap; color: #475569; }
+    a { color: #315ee8; }
+  </style>
 </head>
 <body>
+  <div id="root"></div>
 
-<header class="site-header">
-  <a class="brand" href="../index.html">
-    <span class="brand-mark">W14</span>
-    <span>
-      <strong>WEB PROGRAMMING</strong>
-      <small>WEEK 14 · PART 2</small>
-    </span>
-  </a>
-  <nav class="main-nav">
-    <a href="../index.html">Overview</a>
-    <a href="../index.html#tasks">Tasks</a>
-  </nav>
-  <a class="header-link" href="https://github.com/rawatimansingh718-Vk/week14-2-express-workshop" target="_blank">GitHub ↗</a>
-</header>
+  <script type="text/babel">
+    const API = "https://week14-2-express-api.onrender.com";
 
-<main class="page-wrap">
+    function App() {
+      const [tasks, setTasks] = React.useState([]);
+      const [title, setTitle] = React.useState("");
+      const [loading, setLoading] = React.useState(false);
+      const [message, setMessage] = React.useState("Loading tasks...");
 
-  <div class="breadcrumbs">
-    <a href="../index.html">Overview</a>
-    <span>/</span>
-    <span>Task 04</span>
-  </div>
+      async function loadTasks() {
+        setLoading(true);
+        try {
+          const response = await fetch(API + "/api/tasks");
+          if (!response.ok) throw new Error("Could not load tasks");
+          const data = await response.json();
+          setTasks(data);
+          setMessage("Tasks loaded successfully.");
+        } catch (error) {
+          setMessage("Error: " + error.message);
+        }
+        setLoading(false);
+      }
 
-  <section class="page-hero">
-    <span class="page-label">TASK 04 · FULL-STACK DEVELOPMENT</span>
-    <h1>React + Express Task Manager</h1>
-    <p>
-      Explore a full-stack web application that connects a React
-      frontend with an Express REST API backend.
-    </p>
-  </section>
+      React.useEffect(() => {
+        loadTasks();
+      }, []);
 
-  <section class="content-card">
-    <h2>01. Project overview</h2>
-    <p>
-      The Task Manager is a web application for managing daily activities.
-      Users can view tasks, create new tasks, update task information,
-      and delete tasks.
-    </p>
+      async function addTask(e) {
+        e.preventDefault();
+        if (!title.trim()) return;
 
-    <div class="flow-steps">
-      <div class="flow-step">
-        <b>01</b>
-        <strong>React</strong>
-        <span>User interface</span>
-      </div>
-      <div class="flow-step">
-        <b>02</b>
-        <strong>REST API</strong>
-        <span>HTTP requests</span>
-      </div>
-      <div class="flow-step">
-        <b>03</b>
-        <strong>Express</strong>
-        <span>Server logic</span>
-      </div>
-      <div class="flow-step">
-        <b>04</b>
-        <strong>Data</strong>
-        <span>Task records</span>
-      </div>
-    </div>
-  </section>
+        try {
+          const response = await fetch(API + "/api/tasks", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ title: title })
+          });
+          if (!response.ok) throw new Error("Could not create task");
+          setTitle("");
+          setMessage("New task created!");
+          await loadTasks();
+        } catch (error) {
+          setMessage("Error: " + error.message);
+        }
+      }
 
-  <div class="content-grid">
+      async function toggleTask(task) {
+        try {
+          const response = await fetch(API + "/api/tasks/" + task.id, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ completed: !task.completed })
+          });
+          if (!response.ok) throw new Error("Could not update task");
+          setMessage("Task updated!");
+          await loadTasks();
+        } catch (error) {
+          setMessage("Error: " + error.message);
+        }
+      }
 
-    <div>
-      <section class="content-card">
-        <h2>02. Main features</h2>
+      async function deleteTask(id) {
+        if (!confirm("Delete this task?")) return;
+        try {
+          const response = await fetch(API + "/api/tasks/" + id, {
+            method: "DELETE"
+          });
+          if (!response.ok) throw new Error("Could not delete task");
+          setMessage("Task deleted!");
+          await loadTasks();
+        } catch (error) {
+          setMessage("Error: " + error.message);
+        }
+      }
 
-        <div class="exercise-item">
-          <h3>View tasks</h3>
-          <p>Display the available tasks in a dashboard.</p>
-        </div>
+      return (
+        <main className="container">
+          <header>
+            <h1>React + Express Task Manager</h1>
+            <p>A full-stack application using React, Node.js and Express REST API.</p>
+            <span className="status">Week 14 · Part 2</span>
+          </header>
 
-        <div class="exercise-item">
-          <h3>Create tasks</h3>
-          <p>Add a new task with its title and details.</p>
-        </div>
+          <section className="panel">
+            <h2>Create a task</h2>
+            <form onSubmit={addTask}>
+              <input
+                value={title}
+                onChange={e => setTitle(e.target.value)}
+                placeholder="Enter a new task..."
+              />
+              <button type="submit">+ Add Task</button>
+              <button type="button" className="secondary" onClick={loadTasks}>
+                Refresh Tasks
+              </button>
+            </form>
+          </section>
 
-        <div class="exercise-item">
-          <h3>Update tasks</h3>
-          <p>Edit task information and change its status.</p>
-        </div>
+          <section className="panel">
+            <h2>My Tasks ({tasks.length})</h2>
+            <p id="message">{loading ? "Loading..." : message}</p>
 
-        <div class="exercise-item">
-          <h3>Delete tasks</h3>
-          <p>Remove tasks that are no longer needed.</p>
-        </div>
-      </section>
+            {tasks.length === 0 && !loading && <p>No tasks available. Add one above.</p>}
 
-      <section class="content-card">
-        <h2>03. How the frontend and backend connect</h2>
-        <p>
-          React sends HTTP requests to the Express backend.
-          The backend processes the request and returns JSON data.
-          React then updates the interface using that response.
-        </p>
+            {tasks.map(task => (
+              <div className="task" key={task.id}>
+                <div>
+                  <strong className={task.completed ? "done" : ""}>
+                    {task.title}
+                  </strong>
+                  <br />
+                  <small>{task.completed ? "Completed" : "Pending"} · ID: {task.id}</small>
+                </div>
+                <div>
+                  <button onClick={() => toggleTask(task)}>
+                    {task.completed ? "Undo" : "Complete"}
+                  </button>
+                  <button className="delete" onClick={() => deleteTask(task.id)}>
+                    Delete
+                  </button>
+                </div>
+              </div>
+            ))}
+          </section>
 
-        <pre class="code-block">// Example: Fetch tasks from the backend
+          <section className="panel">
+            <h3>Technologies</h3>
+            <p>React · JavaScript · Node.js · Express.js · REST API · JSON</p>
+            <p>Backend: <a href={API + "/api/health"} target="_blank">Check API health</a></p>
+            <p><a href="../index.html">← Back to Workshop Home</a></p>
+          </section>
+        </main>
+      );
+    }
 
-fetch("https://week14-2-express-rest-api.onrender.com/api/tasks")
-  .then(response => response.json())
-  .then(data => {
-    console.log(data);
-  })
-  .catch(error => {
-    console.error("Error:", error);
-  });</pre>
-      </section>
-
-      <section class="content-card">
-        <h2>04. Project structure</h2>
-        <pre class="code-block">week14-2-express-rest-api/
-│
-├── client/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   └── App.jsx
-│   │
-│   └── package.json
-│
-├── server/
-│   ├── routes/
-│   ├── controllers/
-│   └── server.js
-│
-└── README.md</pre>
-        <p>
-          This is a conceptual overview of a typical React and Express
-          project structure. The actual files may be organized differently.
-        </p>
-      </section>
-    </div>
-
-    <aside>
-      <section class="content-card">
-        <h2>05. Live project links</h2>
-        <p>Open the deployed application and its source code.</p>
-
-        <div class="project-link">
-          <span class="status-pill">FRONTEND</span>
-          <h3>Task Manager Website</h3>
-          <p>React application hosted on Vercel.</p>
-          <a href="https://week14-2-express-rest-api.vercel.app" target="_blank" rel="noopener">
-            Open frontend ↗
-          </a>
-        </div>
-
-        <div class="project-link">
-          <span class="status-pill">BACKEND</span>
-          <h3>Express API</h3>
-          <p>Check the backend server health endpoint.</p>
-          <a href="https://week14-2-express-rest-api.onrender.com/api/health" target="_blank" rel="noopener">
-            Check API health ↗
-          </a>
-        </div>
-
-        <div class="project-link">
-          <span class="status-pill">SOURCE CODE</span>
-          <h3>GitHub Repository</h3>
-          <p>Explore the project source code.</p>
-          <a href="https://github.com/rawatimansingh718-Vk/week14-2-express-rest-api" target="_blank" rel="noopener">
-            View repository ↗
-          </a>
-        </div>
-      </section>
-
-      <section class="content-card">
-        <h2>06. Technologies used</h2>
-        <ul class="check-list">
-          <li>React</li>
-          <li>JavaScript</li>
-          <li>Node.js</li>
-          <li>Express.js</li>
-          <li>REST API</li>
-          <li>HTTP and JSON</li>
-          <li>Vercel and Render</li>
-          <li>Git and GitHub</li>
-        </ul>
-      </section>
-    </aside>
-
-  </div>
-
-  <section class="content-card">
-    <h2>07. What I learned</h2>
-    <ul class="check-list">
-      <li>How a frontend communicates with a backend</li>
-      <li>How REST API endpoints work</li>
-      <li>How to send and receive JSON data</li>
-      <li>How CRUD operations manage application data</li>
-      <li>How frontend and backend applications are deployed</li>
-    </ul>
-  </section>
-
-  <section class="content-card">
-    <div class="task-card-bottom">
-      <a href="../practice-exercises/index.html">← Previous: Practice Exercises</a>
-      <a href="../index.html">Back to Workshop Home ↑</a>
-    </div>
-  </section>
-
-</main>
-
-<footer class="site-footer">
-  <span>WEEK 14 · PART 2</span>
-  <span>Built by Iman Rawat · 2026</span>
-  <a href="../index.html">Workshop home ↑</a>
-</footer>
-
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
 </body>
 </html>
