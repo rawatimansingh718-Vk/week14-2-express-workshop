@@ -1,20 +1,222 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Node Server Demo</title><link rel="stylesheet" href="../style.css"></head><body>
-<header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark">W14</span><span>Web Programming<small>Week 14 · Part 2</small></span></a><nav><a href="../index.html">Overview</a><a class="active" href="index.html">Task 01</a><a href="../grade-calculator/index.html">Next task →</a></nav></header>
-<main><section class="page-hero"><a class="crumb" href="../index.html">← All tasks</a><div class="eyebrow">TASK 01 · HTTP & EXPRESS</div><h1>Node Server Demo</h1><p>Learn how a web server listens for HTTP requests, matches routes, and sends responses.</p></section>
-<div class="content-card"><h2>How a request works</h2><p>A client (such as a browser) sends an HTTP request to a server. Express checks the route and sends a response, often in JSON format.</p><div class="code">Browser / React app
-       │  GET /api/health
-       ▼
-Express server
-       │  route handler
-       ▼
-JSON response: { "status": "OK" }</div></div>
-<div class="content-card"><h2>Try the deployed Express server</h2><p>These buttons send real requests to your deployed backend.</p><div class="two-col"><div><span class="pill">GET /api/health</span><p class="muted">Check whether the server is running.</p><button class="action" onclick="checkHealth()">Send health request</button></div><div><span class="pill">GET /api/tasks</span><p class="muted">Read the task data returned by the API.</p><button class="action" onclick="getTasks()">Fetch tasks</button></div></div><pre class="result" id="output">The server response will appear here.</pre></div>
-<div class="content-card"><h2>Important concepts</h2><ul><li><b>HTTP:</b> the request/response communication protocol.</li><li><b>Route:</b> a method and URL handled by the server.</li><li><b>JSON:</b> a common format for sending structured data.</li><li><b>Status code:</b> tells the client whether a request succeeded.</li></ul><div class="code">app.get('/api/health', (req, res) => {
-  res.json({ status: 'OK' });
-});</div></div>
-<div class="content-card"><a class="btn primary" href="../grade-calculator/index.html">Next: Student Grade Calculator →</a></div></main><footer>Week 14_2 · Task 01 <span>Express.js & REST API</span></footer>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Node Server Demo | Week 14.2</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">W14</span>
+    <span>
+      <strong>WEB PROGRAMMING</strong>
+      <small>WEEK 14 · PART 2</small>
+    </span>
+  </a>
+
+  <nav class="main-nav">
+    <a href="../index.html">Overview</a>
+    <a class="active" href="../index.html#tasks">Tasks</a>
+  </nav>
+
+  <a class="header-link" href="https://github.com/rawatimansingh718-Vk/week14-2-express-workshop" target="_blank">GitHub ↗</a>
+</header>
+
+<main class="page-wrap">
+
+  <div class="breadcrumbs">
+    <a href="../index.html">Overview</a>
+    <span>/</span>
+    <span>Task 01</span>
+  </div>
+
+  <section class="page-hero">
+    <span class="page-label">TASK 01 · HTTP & EXPRESS</span>
+    <h1>Node Server Demo</h1>
+    <p>
+      Understand how a web server receives HTTP requests,
+      handles routes, and sends responses back to the client.
+    </p>
+  </section>
+
+  <div class="content-grid">
+
+    <div>
+      <section class="content-card">
+        <h2>01. How does a request work?</h2>
+        <p>
+          A client such as a browser sends an HTTP request.
+          The Express server checks the requested route and
+          returns a response, often in JSON format.
+        </p>
+
+        <div class="flow-steps">
+          <div class="flow-step">
+            <b>01</b>
+            <strong>Client</strong>
+            <span>Sends request</span>
+          </div>
+          <div class="flow-step">
+            <b>02</b>
+            <strong>Express</strong>
+            <span>Handles route</span>
+          </div>
+          <div class="flow-step">
+            <b>03</b>
+            <strong>Response</strong>
+            <span>Returns JSON</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-card">
+        <h2>02. Try the deployed Express server</h2>
+        <p>
+          These buttons send real HTTP requests to the backend
+          of the Task Manager project.
+        </p>
+
+        <div class="exercise-item">
+          <span class="status-pill">GET REQUEST</span>
+          <h3 style="margin-top:10px;">Check server health</h3>
+          <p>Request: <code>/api/health</code></p>
+          <button class="action-button" onclick="checkHealth()">
+            Send health request →
+          </button>
+          <div class="result-box" id="healthResult">
+            Waiting for your request...
+          </div>
+        </div>
+
+        <div class="exercise-item">
+          <span class="status-pill">GET REQUEST</span>
+          <h3 style="margin-top:10px;">Fetch task data</h3>
+          <p>Request: <code>/api/tasks</code></p>
+          <button class="action-button" onclick="fetchTasks()">
+            Fetch tasks →
+          </button>
+          <div class="result-box" id="tasksResult">
+            Task data will appear here...
+          </div>
+        </div>
+      </section>
+
+      <section class="content-card">
+        <h2>03. Example Express route</h2>
+        <p>This route sends a JSON response when the client requests the health endpoint.</p>
+
+        <pre class="code-block">app.get('/api/health', (req, res) => {
+  res.json({
+    status: 'OK'
+  });
+});</pre>
+      </section>
+    </div>
+
+    <aside>
+      <section class="content-card">
+        <h2>Key concepts</h2>
+
+        <div class="exercise-item">
+          <h3>HTTP</h3>
+          <p>The communication protocol between a client and a server.</p>
+        </div>
+
+        <div class="exercise-item">
+          <h3>Route</h3>
+          <p>A method and URL that the server handles.</p>
+        </div>
+
+        <div class="exercise-item">
+          <h3>JSON</h3>
+          <p>A format used to exchange structured data.</p>
+        </div>
+
+        <div class="exercise-item">
+          <h3>Status code</h3>
+          <p>A number that describes the result of an HTTP request.</p>
+        </div>
+      </section>
+
+      <section class="content-card">
+        <h2>HTTP status codes</h2>
+        <p><span class="status-pill">200 OK</span> Request succeeded.</p>
+        <p><span class="status-pill">201 CREATED</span> Resource created.</p>
+        <p><span class="status-pill">400 BAD REQUEST</span> Invalid request.</p>
+        <p><span class="status-pill">404 NOT FOUND</span> Resource not found.</p>
+        <p><span class="status-pill">500 SERVER ERROR</span> Server problem.</p>
+      </section>
+
+      <section class="content-card">
+        <h2>Your progress</h2>
+        <p>After completing this task, you should understand:</p>
+        <ul class="check-list">
+          <li>How HTTP requests work</li>
+          <li>How Express routes work</li>
+          <li>How servers return JSON</li>
+          <li>How to test an API endpoint</li>
+        </ul>
+      </section>
+    </aside>
+
+  </div>
+
+  <section class="content-card">
+    <div class="task-card-bottom">
+      <a href="../index.html">← Back to all tasks</a>
+      <a href="../grade-calculator/index.html">Next: Grade Calculator →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span>WEEK 14 · PART 2</span>
+  <span>Built by Iman Rawat · 2026</span>
+  <a href="../index.html">Workshop home ↑</a>
+</footer>
+
 <script>
-const API='https://week14-2-express-rest-api.onrender.com';
-async function show(path){const out=document.getElementById('output');out.textContent='Sending request...';try{const r=await fetch(API+path);const data=await r.json();out.textContent='HTTP '+r.status+' '+r.statusText+'\\n\\n'+JSON.stringify(data,null,2);}catch(e){out.textContent='Request failed: '+e.message+'\\nThe free server may be starting up. Try again in a moment.';}}
-function checkHealth(){show('/api/health')} function getTasks(){show('/api/tasks')}
-</script></body></html>
+const API = "https://week14-2-express-rest-api.onrender.com";
+
+async function sendRequest(url, resultId) {
+  const result = document.getElementById(resultId);
+
+  result.classList.remove("error");
+  result.textContent = "Connecting to server...";
+
+  try {
+    const response = await fetch(API + url);
+    const data = await response.json();
+
+    result.textContent =
+      "HTTP Status: " + response.status + "\n\n" +
+      JSON.stringify(data, null, 2);
+
+    if (!response.ok) {
+      result.classList.add("error");
+    }
+  } catch (error) {
+    result.textContent =
+      "Request failed. The server may be starting or unavailable.\n\n" +
+      error.message;
+
+    result.classList.add("error");
+  }
+}
+
+function checkHealth() {
+  sendRequest("/api/health", "healthResult");
+}
+
+function fetchTasks() {
+  sendRequest("/api/tasks", "tasksResult");
+}
+</script>
+
+</body>
+</html>
