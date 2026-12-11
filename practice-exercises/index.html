@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Node.js Practice Exercises</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">W14</span>
+      <span>Web Programming<small>Week 14 · Part 2</small></span>
+    </a>
+    <nav>
+      <a href="../index.html">Overview</a>
+      <a href="../grade-calculator/index.html">← Previous</a>
+      <a class="active" href="index.html">Task 03</a>
+      <a href="../full-stack/index.html">Next →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <a class="crumb" href="../index.html">← All tasks</a>
+      <div class="eyebrow">TASK 03 · REQUIRED EXERCISES</div>
+      <h1>Express.js Practice Exercises</h1>
+      <p>Four exercises covering middleware, POST routes, request data, and middleware order.</p>
+    </section>
+
+    <div class="content-card">
+      <span class="pill">EXERCISE 01</span>
+      <h2>What happens if middleware forgets next()?</h2>
+      <p>
+        The request hangs because Express does not continue to the next
+        middleware or route. Middleware must call <code>next()</code>
+        or send a response.
+      </p>
+      <div class="code">app.use((req, res, next) => {
+  console.log('Request received');
+  next(); // continue to the next handler
+});</div>
+    </div>
+
+    <div class="content-card">
+      <span class="pill">EXERCISE 02</span>
+      <h2>Create a POST route for a user</h2>
+      <p>
+        Check that name and email are provided. Return status 400 if
+        either is missing; otherwise create the user and return status 201.
+      </p>
+      <div class="code">app.post('/api/users', (req, res) => {
+  const { name, email } = req.body;
+
+  if (!name || !email) {
+    return res.status(400).json({
+      error: 'name and email are required'
+    });
+  }
+
+  const newUser = {
+    id: Date.now(),
+    name,
+    email
+  };
+
+  users.push(newUser);
+  res.status(201).json(newUser);
+});</div>
+    </div>
+
+    <div class="content-card">
+      <span class="pill">EXERCISE 03</span>
+      <h2>Explain req.params, req.query and req.body</h2>
+      <ul>
+        <li><b>req.params:</b> values from URL path segments, such as <code>/users/42</code>.</li>
+        <li><b>req.query:</b> values from the query string, such as <code>?page=2</code>.</li>
+        <li><b>req.body:</b> data sent in the HTTP request body, often JSON.</li>
+      </ul>
+      <div class="code">app.get('/users/:id', (req, res) => {
+  res.json({
+    id: req.params.id,
+    page: req.query.page
+  });
+});</div>
+    </div>
+
+    <div class="content-card">
+      <span class="pill">EXERCISE 04</span>
+      <h2>Why must express.json() come before routes?</h2>
+      <p>
+        Express runs middleware in registration order. Put
+        <code>express.json()</code> before routes that read
+        <code>req.body</code>, so JSON request data is parsed first.
+      </p>
+      <div class="code">app.use(express.json());
+
+app.post('/api/tasks', (req, res) => {
+  // req.body is available here
+});</div>
+    </div>
+
+    <div class="content-card">
+      <h2>Quick knowledge check</h2>
+      <p>What does <code>res.status(201)</code> normally indicate?</p>
+
+      <button class="action" onclick="document.getElementById('answer').textContent='Correct: 201 Created means the request successfully created a resource.'">
+        201 Created
+      </button>
+
+      <button class="action" onclick="document.getElementById('answer').textContent='Not quite. 404 means the requested resource was not found.'">
+        404 Not Found
+      </button>
+
+      <div class="result" id="answer">Choose an answer to check it.</div>
+    </div>
+
+    <div class="content-card">
+      <a class="btn primary" href="../full-stack/index.html">
+        Next: React Full-Stack Project →
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    Week 14_2 · Task 03
+    <span>Four required exercises</span>
+  </footer>
+</body>
+</html>
